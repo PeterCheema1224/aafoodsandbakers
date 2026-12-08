@@ -1074,11 +1074,9 @@ function validateForm() {
   const phone = $('#custPhone').value.trim();
   const address = $('#custAddress').value.trim();
   const checks = [
-  const delivery date = $('#Delivery Date').value.trim();
     ['#f-name', name.length >= 3],
     ['#f-phone', validPKPhone(phone)],
     ['#f-address', address.length >= 10]
-    ['#f-delivery Date', delivery date.length >= 3]
   ];
   let firstBad = null;
   checks.forEach(([sel, ok]) => {
@@ -1086,7 +1084,7 @@ function validateForm() {
     if (!ok && !firstBad) firstBad = sel;
   });
   if (firstBad) { $(`${firstBad} input, ${firstBad} textarea`).focus(); return null; }
-  return { name, phone: normalisePhone(phone), address,delivery date,notes: $('#custNotes').value.trim() };
+  return { name, phone: normalisePhone(phone), address,notes: $('#custNotes').value.trim() };
 }
 
 function buildOrderMessage(c) {
@@ -1106,7 +1104,7 @@ function buildOrderMessage(c) {
   msg += `*TOTAL: ${fmt(sub + STORE.deliveryFee)}*\n\n`;
   msg += `*Payment Method:* ${STORE.payment}\n\n`;
   msg += `*CUSTOMER DETAILS*\n`;
-  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\nDelivery Date: ${c.delivery date}`;
+  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\n;
   if (c.notes) msg += `\n*Order Instructions:*\n${c.notes}\n`;
   msg += `\nPlease confirm my order. Thank you!`;
   return msg;
@@ -1118,7 +1116,7 @@ function placeOrder(e) {
   if (!itemCount()) { toast('Your cart is empty'); closeCheckout(); return; }
   const customer = validateForm();
   if (!customer) { toast('Please complete the required details'); return; }
-  storage.set('aa_bakers_customer', { name: customer.name, phone: customer.phone, address: customer.address, delivery date: dd/mm/yyyy});
+  storage.set('aa_bakers_customer', { name: customer.name, phone: customer.phone, address: customer.address});
   lastMessage = buildOrderMessage(customer);
   openWhatsApp(lastMessage);
   $('#checkoutView').style.display = 'none';
@@ -1175,7 +1173,7 @@ $('#newOrderBtn').addEventListener('click', () => {
   $('#shop').scrollIntoView({ behavior: 'smooth' });
 });
 // Clear an error as soon as the customer edits that field
-['#f-name', '#f-phone', '#f-address', '#f-delivery date'].forEach(sel =>
+['#f-name', '#f-phone', '#f-address'].forEach(sel =>
   $(`${sel} input, ${sel} textarea`).addEventListener('input', () => $(sel).classList.remove('invalid')));
 // Escape closes any open panel
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCheckout(); closeCart(); toggleNav(false); } });
