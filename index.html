@@ -1104,7 +1104,7 @@ function buildOrderMessage(c) {
   msg += `*TOTAL: ${fmt(sub + STORE.deliveryFee)}*\n\n`;
   msg += `*Payment Method:* ${STORE.payment}\n\n`;
   msg += `*CUSTOMER DETAILS*\n`;
-  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\n;
+  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\n`;
   if (c.notes) msg += `\n*Order Instructions:*\n${c.notes}\n`;
   msg += `\nPlease confirm my order. Thank you!`;
   return msg;
