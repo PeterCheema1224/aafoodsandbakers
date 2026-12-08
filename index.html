@@ -415,7 +415,7 @@ footer .about-blurb{margin-top:18px;max-width:320px}
 <!-- =========================================================
      TOP BAR + HEADER
      ========================================================= -->
-<div class="topbar">Fresh from our oven in Johar Town · <strong>Cash on Delivery</strong> · Flat Rs. 200 delivery</div>
+<div class="topbar">Fresh from our oven in Johar Town · <strong>Cash on Delivery</strong> · Flat Rs. 350 delivery</div>
 
 <header class="site-header" id="header">
   <nav class="container nav" aria-label="Main navigation">
@@ -462,7 +462,7 @@ footer .about-blurb{margin-top:18px;max-width:320px}
         <a href="#" class="btn btn-outline" data-wa-chat style="color:var(--cream)"><svg><use href="#i-wa"/></svg> Chat on WhatsApp</a>
       </div>
       <div class="hero-badges">
-        <div class="hero-badge"><span><svg><use href="#i-truck"/></svg></span>Rs. 200 flat delivery</div>
+        <div class="hero-badge"><span><svg><use href="#i-truck"/></svg></span>Rs. 350 flat delivery</div>
         <div class="hero-badge"><span><svg><use href="#i-cash"/></svg></span>Cash on Delivery</div>
       </div>
     </div>
@@ -636,7 +636,7 @@ footer .about-blurb{margin-top:18px;max-width:320px}
           <li>269A BOR Society, Johar Town, Lahore, Pakistan</li>
           <li><a href="tel:+923711286607">0371 1286607</a></li>
           <li><a href="#" data-wa-chat>Message on WhatsApp</a></li>
-          <li>Delivery: Rs. 200 · Cash on Delivery</li>
+          <li>Delivery: Rs. 350 · Cash on Delivery</li>
         </ul>
       </div>
     </div>
@@ -663,7 +663,7 @@ footer .about-blurb{margin-top:18px;max-width:320px}
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot" id="cartFoot">
     <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
-    <div class="sum-row"><span>Delivery charges</span><span id="cartDelivery">Rs. 200</span></div>
+    <div class="sum-row"><span>Delivery charges</span><span id="cartDelivery">Rs. 350</span></div>
     <div class="sum-row total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
     <div class="cod-note"><svg><use href="#i-cash"/></svg>Payment: Cash on Delivery</div>
     <button class="btn btn-wa btn-block" id="checkoutBtn"><svg><use href="#i-wa"/></svg> Proceed to Checkout</button>
@@ -710,7 +710,7 @@ footer .about-blurb{margin-top:18px;max-width:320px}
         <div id="checkoutItems"></div>
         <div style="margin-top:14px">
           <div class="sum-row"><span>Subtotal</span><span id="coSubtotal">Rs. 0</span></div>
-          <div class="sum-row"><span>Delivery charges</span><span id="coDelivery">Rs. 200</span></div>
+          <div class="sum-row"><span>Delivery charges</span><span id="coDelivery">Rs. 350</span></div>
           <div class="sum-row total"><span>Total</span><span id="coTotal">Rs. 0</span></div>
         </div>
         <div class="pay-box"><svg><use href="#i-cash"/></svg><div><strong>Cash on Delivery</strong><br><small>Pay in cash when your order arrives.</small></div></div>
@@ -742,7 +742,7 @@ const STORE = {
   address: '269A BOR Society, Johar Town, Lahore, Pakistan',
   phoneDisplay: '03711286607',
   whatsapp: '923711286607',   // international format, no + or spaces
-  deliveryFee: 200,           // fixed delivery charge in PKR
+  deliveryFee: 350,           // fixed delivery charge in PKR
   payment: 'Cash on Delivery',
   cartKey: 'aa_bakers_cart_v1'
 };
@@ -759,7 +759,7 @@ const PRODUCTS = [
   { id: 'bread',     name: 'Classic Fresh Bread',        price: 250,  category: 'other',    featured: false,
     desc: 'Soft, golden everyday loaf baked fresh, perfect for breakfast and sandwiches.',
     img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=75' },
-  { id: 'choc-cake', name: 'Chocolate Celebration Cake', price: 2000, category: 'pastries', featured: true,
+  { id: 'choc-cake', name: 'Chocolate Celebration Cake 1 pound ', price: 2000, category: 'pastries', featured: true,
     desc: 'Rich, moist chocolate layers with silky chocolate frosting, made for celebrations.',
     img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=75' },
   { id: 'croissant', name: 'Golden Butter Croissants',   price: 350,  category: 'pastries', featured: true,
@@ -768,7 +768,7 @@ const PRODUCTS = [
   { id: 'cookies',   name: 'Chocolate Chip Cookies',     price: 320,  category: 'snacks',   featured: true,
     desc: 'Chewy centres, crisp edges and generous chocolate chips in every bite.',
     img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=75' },
-  { id: 'fondant',   name: 'Fondant Cake',               price: 2500, category: 'other',    featured: false,
+  { id: 'fondant',   name: 'Fondant Cake 1 pound',               price: 2500, category: 'other',    featured: false,
     desc: 'Elegant fondant-finished cake for birthdays, weddings and special occasions.',
     img: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=75' }
 ];
@@ -1074,9 +1074,11 @@ function validateForm() {
   const phone = $('#custPhone').value.trim();
   const address = $('#custAddress').value.trim();
   const checks = [
+  const delivery date = $('#Delivery Date').value.trim();
     ['#f-name', name.length >= 3],
     ['#f-phone', validPKPhone(phone)],
     ['#f-address', address.length >= 10]
+    ['#f-delivery Date', delivery date.length >= 3]
   ];
   let firstBad = null;
   checks.forEach(([sel, ok]) => {
@@ -1084,7 +1086,7 @@ function validateForm() {
     if (!ok && !firstBad) firstBad = sel;
   });
   if (firstBad) { $(`${firstBad} input, ${firstBad} textarea`).focus(); return null; }
-  return { name, phone: normalisePhone(phone), address, notes: $('#custNotes').value.trim() };
+  return { name, phone: normalisePhone(phone), address,delivery date,notes: $('#custNotes').value.trim() };
 }
 
 function buildOrderMessage(c) {
@@ -1104,7 +1106,7 @@ function buildOrderMessage(c) {
   msg += `*TOTAL: ${fmt(sub + STORE.deliveryFee)}*\n\n`;
   msg += `*Payment Method:* ${STORE.payment}\n\n`;
   msg += `*CUSTOMER DETAILS*\n`;
-  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\n`;
+  msg += `Name: ${c.name}\nPhone: ${c.phone}\nAddress: ${c.address}\nDelivery Date: ${c.delivery date}`;
   if (c.notes) msg += `\n*Order Instructions:*\n${c.notes}\n`;
   msg += `\nPlease confirm my order. Thank you!`;
   return msg;
@@ -1116,7 +1118,7 @@ function placeOrder(e) {
   if (!itemCount()) { toast('Your cart is empty'); closeCheckout(); return; }
   const customer = validateForm();
   if (!customer) { toast('Please complete the required details'); return; }
-  storage.set('aa_bakers_customer', { name: customer.name, phone: customer.phone, address: customer.address });
+  storage.set('aa_bakers_customer', { name: customer.name, phone: customer.phone, address: customer.address, delivery date: dd/mm/yyyy});
   lastMessage = buildOrderMessage(customer);
   openWhatsApp(lastMessage);
   $('#checkoutView').style.display = 'none';
@@ -1173,7 +1175,7 @@ $('#newOrderBtn').addEventListener('click', () => {
   $('#shop').scrollIntoView({ behavior: 'smooth' });
 });
 // Clear an error as soon as the customer edits that field
-['#f-name', '#f-phone', '#f-address'].forEach(sel =>
+['#f-name', '#f-phone', '#f-address', '#f-delivery date'].forEach(sel =>
   $(`${sel} input, ${sel} textarea`).addEventListener('input', () => $(sel).classList.remove('invalid')));
 // Escape closes any open panel
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCheckout(); closeCart(); toggleNav(false); } });
