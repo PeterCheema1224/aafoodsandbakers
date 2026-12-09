@@ -1099,8 +1099,13 @@ function validateForm() {
     if (!ok && !firstBad) firstBad = sel;
   });
   if (firstBad) { $(`${firstBad} input, ${firstBad} textarea`).focus(); return null; }
-  return { name, phone: normalisePhone(phone), address,notes: $('#custNotes').value.trim() };
-}
+  return {
+  name,
+  phone: normalisePhone(phone),
+  address,
+  deliveryDate: $('#custDeliveryDate').value,
+  notes: $('#custNotes').value.trim()
+};
 
 function buildOrderMessage(c) {
   const lines = cartLines();
