@@ -1099,15 +1099,18 @@ function validateForm() {
     if (!ok && !firstBad) firstBad = sel;
   });
   if (firstBad) { $(`${firstBad} input, ${firstBad} textarea`).focus(); return null; }
-  return {
+
+return {
   name,
   phone: normalisePhone(phone),
   address,
   deliveryDate: $('#custDeliveryDate').value,
   notes: $('#custNotes').value.trim()
 };
+}
 
 function buildOrderMessage(c) {
+
   const lines = cartLines();
   const sub = subtotal();
   const orderNo = 'AA-' + Date.now().toString().slice(-6);
