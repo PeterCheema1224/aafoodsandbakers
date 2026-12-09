@@ -697,10 +697,25 @@ footer .about-blurb{margin-top:18px;max-width:320px}
           <textarea id="custAddress" name="address" autocomplete="street-address" placeholder="House #, street, block, society, area, city" maxlength="300"></textarea>
           <div class="err">Please enter your complete delivery address.</div>
         </div>
-        <div class="field">
-          <label for="custNotes">Order instructions <span class="opt">(optional)</span></label>
-          <textarea id="custNotes" name="notes" placeholder="e.g. Write 'Happy Birthday Sara' on the cake, deliver after 5 PM" maxlength="400"></textarea>
-        </div>
+<div class="field" id="f-deliveryDate">
+  <label for="custDeliveryDate">
+    Preferred Delivery Date <span class="req">*</span>
+  </label>
+  <input
+    type="date"
+    id="custDeliveryDate"
+    name="deliveryDate"
+    required
+  >
+  <div class="err">Please select your delivery date.</div>
+</div>
+
+<div class="field">
+  <label for="custNotes">Order instructions
+    <span class="opt">(optional)</span>
+  </label>
+  <textarea id="custNotes" name="notes"></textarea>
+</div>>
 
         <button type="submit" class="btn btn-wa btn-block"><svg><use href="#i-wa"/></svg> Place Order on WhatsApp</button>
       </form>
